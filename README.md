@@ -10,6 +10,10 @@ A personal, NotebookLM-style study tool that only uses the sources you give it. 
 
 Each class gets its own **notebook**. Everything is saved in your browser. There's no server and no account.
 
+> **Two versions live in this repo.**
+> - **This folder (root):** the GitHub Pages site. It runs anywhere and uses your own Claude API key.
+> - **[`claude-version/`](claude-version/):** runs inside Claude as an artifact. It needs no API key (it uses your Claude plan), reads handwritten Notability notes, uses Claude's voices, and syncs across devices.
+
 ---
 
 ## Put it on GitHub Pages (about 5 minutes)

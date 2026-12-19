@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StudyNook</title>
+  <meta name="claude:search" content="A personal study notebook in the style of NotebookLM. You upload class notes, handwritten Notability PDFs or lecture slides, then chat with them, review spaced-repetition flashcards, take practice quizzes, generate study guides and listen to two-host audio overviews. Warm cream, cocoa and wine colors with serif headings." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23651f30'/%3E%3Cpath d='M9 10h9a5 5 0 0 1 5 5v8H14a5 5 0 0 1-5-5z' fill='%23eddfc4'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#eddfc4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#3e2c22" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Notebooks">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span>StudyNook</span>
+      </div>
+      <button id="newNotebook" class="btn btn-primary w100" type="button">+ New<span class="hide-sm"> notebook</span></button>
+      <nav id="notebookList" class="nb-list"></nav>
+      <div class="sidebar-foot">
+        <button id="openSettings" class="btn btn-ghost w100" type="button">Settings</button>
+      </div>
+    </aside>
+
+    <main id="main" class="main"></main>
+  </div>
+
+  <dialog id="settingsDialog" class="dialog">
+    <form id="settingsForm">
+      <header class="dialog-head">
+        <h2>Settings</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close">✕</button>
+      </header>
+
+      <section class="field">
+        <label for="aboutMe">About me</label>
+        <textarea id="aboutMe" rows="3" placeholder="e.g. Career changer taking nursing prerequisites for an accelerated BSN. Strong in design, rusty on chemistry."></textarea>
+      </section>
+
+      <section class="field">
+        <span class="label">How I like to learn</span>
+        <label class="check"><input type="checkbox" id="prefPlain" /> Plain language first, then the technical term</label>
+        <label class="check"><input type="checkbox" id="prefMnemonics" /> Include mnemonics and memory tricks</label>
+        <label class="check"><input type="checkbox" id="prefClinical" /> Connect ideas to real clinical / patient examples</label>
+        <label class="check"><input type="checkbox" id="prefExam" /> Point out what is likely to be tested</label>
+        <textarea id="prefOther" rows="2" placeholder="Anything else (e.g. use analogies from design; keep answers short)"></textarea>
+      </section>
+
+      <section class="field">
+        <span class="label">Your data</span>
+        <p class="hint" id="storageNote"></p>
+        <div class="row">
+          <button type="button" id="exportData" class="btn btn-ghost">Export backup</button>
+          <label class="btn btn-ghost file-btn">Import backup<input type="file" id="importData" accept="application/json" hidden /></label>
+        </div>
+      </section>
+
+      <footer class="dialog-foot">
+        <span class="spacer"></span>
+        <button type="button" data-close class="btn btn-ghost">Cancel</button>
+        <button id="saveSettings" type="submit" class="btn btn-primary">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
